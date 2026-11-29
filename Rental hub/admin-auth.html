@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Secure Login – Rental Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Rental Hub">
+        <span>Rental Hub <small>Admin Console</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">← Back Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <aside class="auth-aside">
+      <div>
+        <span class="badge badge-rose" style="margin-bottom:16px;">Restricted Admin Role</span>
+        <h1 style="font-size:2.1rem;line-height:1.15;margin:0 0 14px;">Platform Governance &amp; Moderation</h1>
+        <p style="color:#CBD5E1;max-width:420px;">Protected administrative access for managing users, listings, categories, complaints, verification approvals, and platform fee rules.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);padding:18px;border-radius:14px;">
+        <strong style="color:#5EEAD4;display:block;margin-bottom:6px;">Demo Admin Credentials</strong>
+        <p style="margin:0;font-size:0.88rem;color:#E2E8F0;">Email: <code>admin@rentalhub.demo</code><br>Password: <code>AdminPassword123</code></p>
+        <p style="margin:8px 0 0;font-size:0.78rem;color:#94A3B8;">Owner and Renter accounts cannot access Admin routes.</p>
+      </div>
+    </aside>
+
+    <section class="auth-main">
+      <div class="auth-box" style="max-width:480px;">
+        <div id="auth-reason-banner"></div>
+        <form id="admin-login-form">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <h2 style="margin:0;color:var(--navy-900);">Admin Login</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="fill-demo-admin">Fill Demo Admin</button>
+          </div>
+          <div class="field-group" style="margin-bottom:12px;">
+            <label for="al-id">Admin Email or Mobile</label>
+            <input type="text" id="al-id" class="input" required placeholder="admin@rentalhub.demo">
+          </div>
+          <div class="field-group" style="margin-bottom:14px;">
+            <label for="al-pass">Password</label>
+            <input type="password" id="al-pass" class="input" required>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;margin-bottom:18px;font-size:0.88rem;cursor:pointer;">
+            <input type="checkbox" id="al-remember"> Remember Me on this browser
+          </label>
+          <div id="al-error" class="form-error" style="margin-bottom:10px;"></div>
+          <button type="submit" class="btn btn-navy" style="width:100%;">Access Admin Dashboard</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function (RH) {
+      document.addEventListener('DOMContentLoaded', () => {
+        const current = RH.Auth.getCurrentUser();
+        if (current && current.role === 'admin') {
+          window.location.replace('admin-dashboard.html');
+          return;
+        }
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('reason')) {
+          document.getElementById('auth-reason-banner').innerHTML =
+            '<div class="alert alert-error">Unauthorized: Admin credentials are required to view the Admin Console.</div>';
+        }
+        document.getElementById('fill-demo-admin').onclick = () => {
+          document.getElementById('al-id').value = 'admin@rentalhub.demo';
+          document.getElementById('al-pass').value = 'AdminPassword123';
+        };
+        document.getElementById('admin-login-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const res = RH.Auth.login(
+            'admin',
+            document.getElementById('al-id').value,
+            document.getElementById('al-pass').value,
+            document.getElementById('al-remember').checked
+          );
+          if (!res.ok) {
+            document.getElementById('al-error').textContent = res.error;
+            return;
+          }
+          window.location.href = 'admin-dashboard.html';
+        });
+      });
+    })(window.RentalHub = window.RentalHub || {});
+  </script>
+</body>
+</html>

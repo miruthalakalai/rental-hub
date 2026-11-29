@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Hub – Rent Anything, Anytime</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="demo-ribbon">
+    <span><strong>DEMO MODE:</strong> <span data-i18n="demo_notice">Demo Environment: Payments, sample analytics &amp; ID badges are simulated for demonstration.</span></span>
+    <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;padding:4px 10px;" id="reset-demo-btn">Reset Demo Data</button>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Rental Hub Logo">
+        <span>Rental Hub <small data-i18n="brand_tagline">Rent Anything, Anytime</small></span>
+      </a>
+
+      <nav class="nav-links" id="main-nav-links" aria-label="Main navigation">
+        <a href="#categories" data-i18n="nav_categories">Categories</a>
+        <a href="#featured" data-i18n="nav_featured">Featured</a>
+        <a href="#how-it-works" data-i18n="nav_how_it_works">How It Works</a>
+        <a href="#top-owners" data-i18n="sec_top_owners">Top Rated Owners</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language selector"></select>
+        <div id="nav-auth-slot" style="display:flex;gap:8px;align-items:center;"></div>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge" data-i18n="hero_badge">Trusted Peer &amp; Business Rental Marketplace</div>
+          <h1 data-i18n="hero_headline">Find What You Need. Rent It Easily.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">Discover affordable rentals near you, connect directly with owners and book with confidence.</p>
+          <div class="hero-cta-group">
+            <a href="#explore-results" class="btn btn-primary btn-lg" id="hero-explore-btn" data-i18n="btn_explore">Explore Rentals</a>
+            <a href="owner-auth.html" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.32);" id="hero-list-btn" data-i18n="btn_list_item">List Your Property / Product</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>13</strong><span>Rental Categories</span></div>
+            <div><strong>4</strong><span>Global Regions</span></div>
+            <div><strong>100%</strong><span>Double-Booking Guard</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/hero-banner.svg" alt="Rental Hub Homes, Cars, Cameras and Equipment">
+          <div class="hero-floating-card">
+            <p><strong>Rent Smart. Save More. Earn More.</strong><br>Deposit protection &amp; clear pricing before checkout.</p>
+            <span class="badge badge-teal">Verified Demo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Search Bar -->
+    <section class="search-dock" aria-label="Search rentals">
+      <div class="container">
+        <form class="search-card" id="landing-search-form">
+          <div class="search-grid">
+            <div class="field-group">
+              <label for="s-keyword" data-i18n="lbl_keyword">What do you need?</label>
+              <input type="text" id="s-keyword" class="input" placeholder="e.g. Sony camera, SUV, 2BHK, tractor...">
+            </div>
+            <div class="field-group">
+              <label for="s-category" data-i18n="lbl_category">Category</label>
+              <select id="s-category" class="select"></select>
+            </div>
+            <div class="field-group">
+              <label for="s-country" data-i18n="lbl_country">Country</label>
+              <select id="s-country" class="select"></select>
+            </div>
+            <div class="field-group">
+              <label for="s-state" data-i18n="lbl_state">State</label>
+              <select id="s-state" class="select"></select>
+            </div>
+            <div class="field-group">
+              <label for="s-district" data-i18n="lbl_district">District</label>
+              <select id="s-district" class="select"></select>
+            </div>
+            <div class="field-group">
+              <label for="s-start" data-i18n="lbl_start_date">Start Date</label>
+              <input type="date" id="s-start" class="input">
+            </div>
+            <div class="field-group">
+              <label for="s-end" data-i18n="lbl_end_date">End Date</label>
+              <input type="date" id="s-end" class="input">
+            </div>
+            <button type="submit" class="btn btn-primary" style="height:41px;" data-i18n="btn_search">Search Rentals</button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+            <div class="field-group" style="min-width:170px;">
+              <select id="s-area" class="select" aria-label="Area"></select>
+            </div>
+            <span style="font-size:0.82rem;color:var(--text-muted);" id="search-status-hint">Filter across India, USA, UK &amp; Australia or check date availability instantly.</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="s-clear-btn" style="margin-left:auto;">Clear Filters</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Live Search / Explore Results -->
+    <section class="section" id="explore-results">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="explore-heading">Browse Available Rentals</h2>
+            <p id="explore-subheading">Compare prices, check instant availability, and book directly with owners.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <select id="s-sort" class="select" style="width:auto;">
+              <option value="popular">Sort: Popularity</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest Added</option>
+            </select>
+            <a href="renter-auth.html" class="btn btn-outline btn-sm">Full Renter Marketplace →</a>
+          </div>
+        </div>
+        <div class="listings-grid" id="explore-grid"></div>
+      </div>
+    </section>
+
+    <!-- Popular Categories (All 13) -->
+    <section class="section section-white" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sec_popular_cats">Popular Categories</h2>
+            <p>13 specialized categories — click any category to filter rentals.</p>
+          </div>
+        </div>
+        <div class="category-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Rentals -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sec_featured">Featured Rentals</h2>
+            <p>Top-rated listings handpicked for quality, reliability, and clear terms.</p>
+          </div>
+        </div>
+        <div class="listings-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Recently Added Rentals -->
+    <section class="section section-white" id="recent">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sec_recent">Recently Added Items</h2>
+            <p>Fresh listings added by owners across global hubs.</p>
+          </div>
+        </div>
+        <div class="listings-grid" id="recent-grid"></div>
+      </div>
+    </section>
+
+    <!-- Top Rated Owners -->
+    <section class="section" id="top-owners">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sec_top_owners">Top Rated Owners</h2>
+            <p>Trusted hosts with high completion rates and verified demo profiles.</p>
+          </div>
+        </div>
+        <div class="grid-3" id="top-owners-grid"></div>
+      </div>
+    </section>
+
+    <!-- How Rental Hub Works -->
+    <section class="section section-white" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sec_how">How Rental Hub Works</h2>
+            <p>A transparent 8-step lifecycle from listing to verified review.</p>
+          </div>
+        </div>
+        <div class="flow-strip">
+          <div class="flow-step"><div class="step-num">1</div><h4>List</h4><p>Owners publish items &amp; rates</p></div>
+          <div class="flow-step"><div class="step-num">2</div><h4>Discover</h4><p>Search by category &amp; area</p></div>
+          <div class="flow-step"><div class="step-num">3</div><h4>Compare</h4><p>Compare rates &amp; deposits</p></div>
+          <div class="flow-step"><div class="step-num">4</div><h4>Book</h4><p>Verify dates &amp; request</p></div>
+          <div class="flow-step"><div class="step-num">5</div><h4>Pay</h4><p>Secure checkout &amp; lock dates</p></div>
+          <div class="flow-step"><div class="step-num">6</div><h4>Use</h4><p>Pickup or doorstep delivery</p></div>
+          <div class="flow-step"><div class="step-num">7</div><h4>Return</h4><p>Inspect &amp; refund deposit</p></div>
+          <div class="flow-step"><div class="step-num">8</div><h4>Review</h4><p>Share verified feedback</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits of Renting Instead of Buying -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sec_benefits">Why Rent Instead of Buying?</h2>
+            <p>Smart economics for renters and passive income for owners.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <span class="badge badge-teal">Save Up to 80%</span>
+            <h3 style="margin:10px 0 6px;color:var(--navy-900);">Pay Only When You Need</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">Access flagship cameras, tractors, or cars by the hour, day, or week without ownership depreciation.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-blue">Zero Maintenance</span>
+            <h3 style="margin:10px 0 6px;color:var(--navy-900);">No Storage or Upkeep</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">Skip servicing, insurance renewals, and garage space for seasonal tools and event gear.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-green">Earn More</span>
+            <h3 style="margin:10px 0 6px;color:var(--navy-900);">Monetize Idle Assets</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">Owners earn recurring income with automated calendars and refundable security deposits.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-amber">Eco-Friendly</span>
+            <h3 style="margin:10px 0 6px;color:var(--navy-900);">Circular Economy</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">Sharing high-utility equipment reduces manufacturing waste across communities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sec_testimonials">What Our Users Say</h2>
+            <p>Sample community stories from renters and owners.</p>
+          </div>
+        </div>
+        <div class="grid-3" id="testimonials-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff;margin-bottom:10px;">
+            <img src="assets/images/logo.svg" alt="Rental Hub">
+            <span>Rental Hub <small style="color:#5EEAD4;">Rent Smart. Save More. Earn More.</small></span>
+          </div>
+          <p style="font-size:0.88rem;color:#94A3B8;max-width:340px;">All-in-one smart rental marketplace connecting asset owners and renters across homes, mobility, tools, tech, and events.</p>
+        </div>
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="owner-auth.html">Owner Login &amp; Register</a></li>
+            <li><a href="renter-auth.html">Renter Login &amp; Register</a></li>
+            <li><a href="admin-auth.html">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Marketplace</h4>
+          <ul>
+            <li><a href="#categories">All 13 Categories</a></li>
+            <li><a href="#featured">Featured Rentals</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company &amp; Support</h4>
+          <ul>
+            <li><button type="button" class="footer-link" data-info="help">Help Center</button></li>
+            <li><button type="button" class="footer-link" data-info="contact">Contact Us</button></li>
+            <li><button type="button" class="footer-link" data-info="about">About Rental Hub</button></li>
+            <li><button type="button" class="footer-link" data-info="terms">Terms &amp; Rental Protection</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Rental Hub. Demo Prototype — Firebase &amp; Payment Gateways ready via adapter layer.</span>
+        <span>India · USA · UK · Australia</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/location.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/listings.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/firebase-ready.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

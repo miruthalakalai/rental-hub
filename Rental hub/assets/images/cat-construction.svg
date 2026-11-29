@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#3F3F46"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gbg)"/>
+  <rect width="800" height="500" fill="url(#spot)"/>
+  
+  <rect x="0" y="390" width="800" height="110" fill="#57534E"/>
+  <!-- Yellow Excavator -->
+  <rect x="210" y="345" width="230" height="58" rx="28" fill="#18181B"/>
+  <circle cx="245" cy="374" r="20" fill="#71717A"/>
+  <circle cx="325" cy="374" r="20" fill="#71717A"/>
+  <circle cx="405" cy="374" r="20" fill="#71717A"/>
+  <rect x="235" y="255" width="185" height="90" rx="14" fill="#F59E0B"/>
+  <rect x="265" y="165" width="115" height="95" rx="12" fill="#FBBF24"/>
+  <rect x="282" y="182" width="80" height="62" rx="6" fill="#BAE6FD"/>
+  <!-- Boom & Bucket -->
+  <path d="M405 265 L525 140 L615 245" fill="none" stroke="#F59E0B" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M600 242 L655 268 L628 312 Q595 305 588 272 Z" fill="#27272A"/>
+
+</svg>

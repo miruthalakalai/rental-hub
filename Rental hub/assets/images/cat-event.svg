@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gbg)"/>
+  <rect width="800" height="500" fill="url(#spot)"/>
+  
+  <rect x="0" y="380" width="800" height="120" fill="#14532D"/>
+  <!-- Marquee Canopy & String Lights -->
+  <path d="M130 205 L400 95 L670 205 Z" fill="#F8FAFC"/>
+  <rect x="160" y="205" width="12" height="175" fill="#E2E8F0"/>
+  <rect x="628" y="205" width="12" height="175" fill="#E2E8F0"/>
+  <!-- Warm bulbs -->
+  <g fill="#FDE047">
+    <circle cx="195" cy="215" r="8"/><circle cx="265" cy="222" r="8"/><circle cx="335" cy="226" r="8"/>
+    <circle cx="405" cy="228" r="8"/><circle cx="475" cy="226" r="8"/><circle cx="545" cy="222" r="8"/><circle cx="605" cy="215" r="8"/>
+  </g>
+  <!-- PA Speakers & Banquet Table -->
+  <rect x="210" y="275" width="65" height="105" rx="10" fill="#0F172A"/>
+  <circle cx="242" cy="312" r="18" fill="#334155"/><circle cx="242" cy="350" r="22" fill="#1E293B"/>
+  <rect x="525" y="275" width="65" height="105" rx="10" fill="#0F172A"/>
+  <circle cx="557" cy="312" r="18" fill="#334155"/><circle cx="557" cy="350" r="22" fill="#1E293B"/>
+  <rect x="320" y="325" width="160" height="55" rx="10" fill="#F1F5F9"/>
+
+</svg>

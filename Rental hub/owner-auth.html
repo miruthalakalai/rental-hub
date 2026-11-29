@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Login &amp; Registration – Rental Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Rental Hub">
+        <span>Rental Hub <small>Owner Portal</small></span>
+      </a>
+      <div class="nav-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language"></select>
+        <a href="renter-auth.html" class="btn btn-outline btn-sm">Renter Login</a>
+        <a href="index.html" class="btn btn-ghost btn-sm">← Back Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <aside class="auth-aside">
+      <div>
+        <span class="badge badge-teal" style="margin-bottom:16px;">Owner Account · Separate Portal</span>
+        <h1 style="font-size:2.1rem;line-height:1.15;margin:0 0 14px;">Turn Idle Assets Into Monthly Revenue.</h1>
+        <p style="color:#CBD5E1;max-width:420px;">Manage listings, approve booking requests, block calendar dates to avoid double bookings, and track payouts in one business dashboard.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);padding:18px;border-radius:14px;">
+        <strong style="color:#5EEAD4;display:block;margin-bottom:6px;">Demo Owner Account</strong>
+        <p style="margin:0;font-size:0.88rem;color:#E2E8F0;">Email: <code>owner@rentalhub.demo</code><br>Mobile: <code>+91 98400 11223</code><br>Password: <code>Password123</code></p>
+        <p style="margin:8px 0 0;font-size:0.78rem;color:#94A3B8;">Demo authentication stored locally; Firebase Auth adapter ready.</p>
+      </div>
+    </aside>
+
+    <section class="auth-main">
+      <div class="auth-box">
+        <div id="auth-reason-banner"></div>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-login-btn" data-i18n="lbl_login">Login</button>
+          <button type="button" class="auth-tab" id="tab-reg-btn" data-i18n="lbl_register">Register as Owner</button>
+        </div>
+
+        <!-- Owner Login Form -->
+        <form id="owner-login-form">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h2 style="margin:0;color:var(--navy-900);">Owner Login</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="fill-demo-owner">Fill Demo Owner</button>
+          </div>
+          <div class="field-group" style="margin-bottom:12px;">
+            <label for="ol-id">Email or Mobile Number</label>
+            <input type="text" id="ol-id" class="input" required placeholder="owner@rentalhub.demo or +91 98400 11223">
+          </div>
+          <div class="field-group" style="margin-bottom:12px;">
+            <label for="ol-pass">Password</label>
+            <input type="password" id="ol-pass" class="input" required placeholder="Enter your password">
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:0.88rem;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="ol-remember" checked> Remember Me
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="forgot-btn">Forgot Password?</button>
+          </div>
+          <div id="ol-error" class="form-error" style="margin-bottom:10px;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login to Owner Dashboard</button>
+        </form>
+
+        <!-- Owner Registration Form -->
+        <form id="owner-reg-form" style="display:none;">
+          <h2 style="margin:0 0 14px;color:var(--navy-900);">Register as Owner</h2>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="field-group">
+              <label for="or-name">Full Name *</label>
+              <input type="text" id="or-name" class="input" required>
+            </div>
+            <div class="field-group">
+              <label for="or-type">Owner Type *</label>
+              <select id="or-type" class="select" required>
+                <option value="Individual">Individual</option>
+                <option value="Business">Business</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="field-group">
+              <label for="or-email">Email *</label>
+              <input type="email" id="or-email" class="input" required>
+            </div>
+            <div class="field-group">
+              <label for="or-mobile">Mobile Number *</label>
+              <input type="tel" id="or-mobile" class="input" required placeholder="+91 98765 43210">
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="field-group">
+              <label for="or-pass">Password (min 6 chars) *</label>
+              <input type="password" id="or-pass" class="input" required minlength="6">
+            </div>
+            <div class="field-group">
+              <label for="or-confirm">Confirm Password *</label>
+              <input type="password" id="or-confirm" class="input" required minlength="6">
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="field-group">
+              <label for="or-country">Country *</label>
+              <select id="or-country" class="select" required></select>
+            </div>
+            <div class="field-group">
+              <label for="or-state">State *</label>
+              <select id="or-state" class="select" required></select>
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="field-group">
+              <label for="or-district">District *</label>
+              <select id="or-district" class="select" required></select>
+            </div>
+            <div class="field-group">
+              <label for="or-area">Area</label>
+              <select id="or-area" class="select"></select>
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom:12px;">
+            <label for="or-address">Full Street Address *</label>
+            <input type="text" id="or-address" class="input" required placeholder="House / Building / Street">
+          </div>
+          <div class="field-group" style="margin-bottom:16px;">
+            <label for="or-photo">Profile Photo (optional, compressed automatically)</label>
+            <input type="file" id="or-photo" class="input" accept="image/*">
+          </div>
+          <div id="or-error" class="form-error" style="margin-bottom:10px;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Owner Account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/location.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/listings.js"></script>
+  <script src="js/firebase-ready.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function (RH) {
+      document.addEventListener('DOMContentLoaded', () => {
+        RH.I18n.renderSwitcher(document.getElementById('lang-switcher'));
+        RH.I18n.applyPage();
+
+        const current = RH.Auth.getCurrentUser();
+        if (current && current.role === 'owner') {
+          window.location.replace('owner-dashboard.html');
+          return;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const reason = params.get('reason');
+        if (reason === 'auth_required' || reason === 'role_mismatch') {
+          document.getElementById('auth-reason-banner').innerHTML =
+            '<div class="alert alert-warn">Please sign in with an <strong>Owner</strong> account to access the Owner Dashboard.</div>';
+        }
+
+        const loginTab = document.getElementById('tab-login-btn');
+        const regTab = document.getElementById('tab-reg-btn');
+        const loginForm = document.getElementById('owner-login-form');
+        const regForm = document.getElementById('owner-reg-form');
+
+        loginTab.onclick = () => {
+          loginTab.classList.add('active'); regTab.classList.remove('active');
+          loginForm.style.display = 'block'; regForm.style.display = 'none';
+        };
+        regTab.onclick = () => {
+          regTab.classList.add('active'); loginTab.classList.remove('active');
+          regForm.style.display = 'block'; loginForm.style.display = 'none';
+        };
+
+        RH.Location.bindCascade({
+          countryEl: document.getElementById('or-country'),
+          stateEl: document.getElementById('or-state'),
+          districtEl: document.getElementById('or-district'),
+          areaEl: document.getElementById('or-area'),
+          anyLabel: 'Select'
+        });
+
+        let uploadedPhoto = '';
+        document.getElementById('or-photo').addEventListener('change', async e => {
+          const file = e.target.files[0];
+          if (file) uploadedPhoto = await RH.Listings.compressImageFile(file, 320, 0.78);
+        });
+
+        document.getElementById('fill-demo-owner').onclick = () => {
+          document.getElementById('ol-id').value = 'owner@rentalhub.demo';
+          document.getElementById('ol-pass').value = 'Password123';
+        };
+
+        loginForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const res = RH.Auth.login(
+            'owner',
+            document.getElementById('ol-id').value,
+            document.getElementById('ol-pass').value,
+            document.getElementById('ol-remember').checked
+          );
+          if (!res.ok) {
+            document.getElementById('ol-error').textContent = res.error;
+            return;
+          }
+          window.location.href = 'owner-dashboard.html';
+        });
+
+        regForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const area = document.getElementById('or-area').value;
+          const addr = document.getElementById('or-address').value;
+          const res = RH.Auth.register('owner', {
+            fullName: document.getElementById('or-name').value,
+            ownerType: document.getElementById('or-type').value,
+            email: document.getElementById('or-email').value,
+            mobile: document.getElementById('or-mobile').value,
+            password: document.getElementById('or-pass').value,
+            confirmPassword: document.getElementById('or-confirm').value,
+            country: document.getElementById('or-country').value,
+            state: document.getElementById('or-state').value,
+            district: document.getElementById('or-district').value,
+            address: area ? `${area}, ${addr}` : addr,
+            photo: uploadedPhoto
+          });
+          if (!res.ok) {
+            document.getElementById('or-error').textContent = res.error;
+            return;
+          }
+          window.location.href = 'owner-dashboard.html';
+        });
+
+        document.getElementById('forgot-btn').onclick = () => {
+          RH.UI.openModal('Reset Owner Password (Demo)', `
+            <form id="fp-form" style="display:grid;gap:12px;">
+              <div class="field-group"><label>Registered Email or Mobile</label><input id="fp-id" class="input" required></div>
+              <div class="field-group"><label>New Password (min 6 chars)</label><input id="fp-pass" type="password" class="input" minlength="6" required></div>
+              <button class="btn btn-primary" type="submit">Update Demo Password</button>
+            </form>`);
+          document.getElementById('fp-form').onsubmit = ev => {
+            ev.preventDefault();
+            const r = RH.Auth.resetPasswordDemo('owner', document.getElementById('fp-id').value, document.getElementById('fp-pass').value);
+            if (!r.ok) { RH.UI.toast(r.error, 'error'); return; }
+            RH.UI.closeModal();
+            RH.UI.toast('Owner password updated! You can now log in.', 'success');
+          };
+        };
+      });
+    })(window.RentalHub = window.RentalHub || {});
+  </script>
+</body>
+</html>

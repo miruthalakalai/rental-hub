@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B3B49"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gbg)"/>
+  <rect width="800" height="500" fill="url(#spot)"/>
+  
+  <rect x="0" y="385" width="800" height="115" fill="#065F46"/>
+  <!-- Geodesic Tent -->
+  <path d="M410 385 Q520 190 660 385 Z" fill="#F59E0B"/>
+  <path d="M475 385 Q535 270 595 385 Z" fill="#1E293B"/>
+  <!-- Mountain Bike -->
+  <circle cx="205" cy="335" r="56" fill="none" stroke="#0F172A" stroke-width="14"/>
+  <circle cx="375" cy="335" r="56" fill="none" stroke="#0F172A" stroke-width="14"/>
+  <path d="M205 335 L275 255 L350 255 L375 335 M275 255 L295 335 L205 335" fill="none" stroke="#38BDF8" stroke-width="10" stroke-linejoin="round"/>
+  <line x1="340" y1="225" x2="375" y2="335" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round"/>
+
+</svg>

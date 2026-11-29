@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="330" y="185" width="140" height="105" rx="14" fill="#94A3B8" opacity="0.35"/>
+  <circle cx="368" cy="220" r="14" fill="#64748B" opacity="0.55"/>
+  <path d="M342 275 L385 232 L416 262 L436 244 L458 275 Z" fill="#475569" opacity="0.6"/>
+  <text x="400" y="325" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#475569">Rental Hub Item</text>
+</svg>

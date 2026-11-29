@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#143D29"/>
+      <stop offset="100%" stop-color="#1E5631"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gbg)"/>
+  <rect width="800" height="500" fill="url(#spot)"/>
+  
+  <path d="M0 375 Q400 350 800 375 L800 500 L0 500 Z" fill="#365314"/>
+  <!-- Green Tractor -->
+  <ellipse cx="400" cy="395" rx="235" ry="18" fill="#000" opacity="0.35"/>
+  <rect x="275" y="140" width="145" height="145" rx="16" fill="#BAE6FD" stroke="#15803D" stroke-width="12"/>
+  <rect x="260" y="128" width="175" height="22" rx="8" fill="#16A34A"/>
+  <rect x="395" y="215" width="185" height="105" rx="16" fill="#16A34A"/>
+  <rect x="520" y="155" width="16" height="65" rx="6" fill="#334155"/>
+  <rect x="425" y="238" width="130" height="18" rx="6" fill="#FACC15"/>
+  <!-- Big rear wheel -->
+  <circle cx="305" cy="335" r="82" fill="#0F172A"/>
+  <circle cx="305" cy="335" r="44" fill="#FACC15"/>
+  <circle cx="305" cy="335" r="16" fill="#334155"/>
+  <!-- Front wheel -->
+  <circle cx="555" cy="362" r="52" fill="#0F172A"/>
+  <circle cx="555" cy="362" r="26" fill="#FACC15"/>
+
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C192C"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gbg)"/>
+  <rect width="800" height="500" fill="url(#spot)"/>
+  
+  <path d="M0 365 Q400 330 800 365 L800 500 L0 500 Z" fill="#1E293B"/>
+  <line x1="40" y1="432" x2="760" y2="432" stroke="#FACC15" stroke-width="6" stroke-dasharray="45 30" opacity="0.7"/>
+  <!-- Sleek Sedan/SUV -->
+  <ellipse cx="400" cy="378" rx="265" ry="22" fill="#000" opacity="0.45"/>
+  <path d="M125 320 L175 235 Q210 198 300 195 L465 195 Q525 195 595 252 L665 272 Q688 282 688 312 L688 345 Q688 362 664 362 L130 362 Q108 362 108 340 Z" fill="#0EA5E9"/>
+  <path d="M125 320 L688 315 L688 345 Q688 362 664 362 L130 362 Q108 362 108 340 Z" fill="#0369A1"/>
+  <path d="M210 212 L305 208 L455 208 L545 258 L188 258 Z" fill="#E0F2FE"/>
+  <rect x="332" y="208" width="12" height="50" fill="#0F2342"/>
+  <circle cx="232" cy="360" r="48" fill="#0F172A" stroke="#CBD5E1" stroke-width="8"/>
+  <circle cx="232" cy="360" r="22" fill="#64748B"/>
+  <circle cx="566" cy="360" r="48" fill="#0F172A" stroke="#CBD5E1" stroke-width="8"/>
+  <circle cx="566" cy="360" r="22" fill="#64748B"/>
+  <rect x="645" y="286" width="38" height="16" rx="8" fill="#FEF08A"/>
+  <rect x="112" y="290" width="26" height="14" rx="6" fill="#F43F5E"/>
+
+</svg>

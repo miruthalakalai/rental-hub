@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Details &amp; Booking – Rental Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Rental Hub">
+        <span>Rental Hub <small>Rental Details</small></span>
+      </a>
+      <div class="nav-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language"></select>
+        <a href="index.html" class="btn btn-outline btn-sm">← Explore</a>
+        <div id="details-nav-auth"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container" id="rental-details-root"></div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/location.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/listings.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/payments.js"></script>
+  <script src="js/messaging.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/firebase-ready.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/rental-details.js"></script>
+</body>
+</html>

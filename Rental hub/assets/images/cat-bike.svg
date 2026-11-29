@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#13293D"/>
+      <stop offset="100%" stop-color="#1B4965"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gbg)"/>
+  <rect width="800" height="500" fill="url(#spot)"/>
+  
+  <rect x="0" y="385" width="800" height="115" fill="#0F172A"/>
+  <ellipse cx="400" cy="392" rx="230" ry="16" fill="#000" opacity="0.4"/>
+  <!-- Touring Motorcycle -->
+  <circle cx="245" cy="340" r="62" fill="none" stroke="#0F172A" stroke-width="22"/>
+  <circle cx="245" cy="340" r="48" fill="none" stroke="#94A3B8" stroke-width="6"/>
+  <circle cx="555" cy="340" r="62" fill="none" stroke="#0F172A" stroke-width="22"/>
+  <circle cx="555" cy="340" r="48" fill="none" stroke="#94A3B8" stroke-width="6"/>
+  <path d="M245 340 L345 255 L465 255 L555 340" fill="none" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 245 Q395 200 455 245 L415 280 L330 280 Z" fill="#14B8A6"/>
+  <path d="M245 242 Q290 232 335 248 L305 268 L240 265 Z" fill="#1E293B"/>
+  <line x1="475" y1="205" x2="555" y2="340" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round"/>
+  <path d="M460 198 L508 182" stroke="#0F172A" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="515" cy="242" r="20" fill="#FEF08A"/>
+  <rect x="355" y="280" width="95" height="62" rx="12" fill="#334155"/>
+
+</svg>
